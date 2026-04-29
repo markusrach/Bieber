@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IP Case Study: Justin Bieber at Coachella 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,600;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-pale: #F5E8B8;
+    --black: #0A0A0A;
+    --deep: #111111;
+    --charcoal: #1A1A1A;
+    --mid: #2A2A2A;
+    --light: #F0EDE6;
+    --white: #FAFAF8;
+    --accent-blue: #4A9ECC;
+    --accent-red: #CC4A4A;
+    --correct: #4CAF7D;
+    --wrong: #E05555;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 60% 40%, rgba(201,168,76,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(74,158,204,0.08) 0%, transparent 50%),
+      linear-gradient(180deg, #0A0A0A 0%, #111111 50%, #0A0A0A 100%);
+  }
+
+  /* Bieber photo container */
+  .hero-image-wrap {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 55%;
+    overflow: hidden;
+  }
+
+  .hero-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    opacity: 0.55;
+    filter: sepia(30%) contrast(1.1);
+    mask-image: linear-gradient(to left, rgba(0,0,0,0.9) 30%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,0.9) 30%, transparent 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 60px 60px 80px;
+    max-width: 700px;
+  }
+
+  .case-label {
+    display: inline-block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 6px 14px;
+    margin-bottom: 28px;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 8vw, 96px);
+    line-height: 0.92;
+    color: var(--white);
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+
+  .hero h1 span {
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+
+  .hero-desc {
+    font-size: 17px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.8);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 40px;
+  }
+
+  .author-tag {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .author-dot {
+    width: 40px;
+    height: 2px;
+    background: var(--gold);
+  }
+
+  .author-tag p {
+    font-size: 13px;
+    color: var(--gold-light);
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0.5;
+    animation: bounce 2s infinite;
+  }
+
+  .scroll-hint span {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* CONTENT SECTIONS */
+  .section {
+    padding: 80px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 10px;
+    letter-spacing: 6px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 5vw, 58px);
+    color: var(--white);
+    letter-spacing: 1px;
+    margin-bottom: 40px;
+    line-height: 1;
+  }
+
+  /* VIDEO SECTION */
+  .video-section {
+    background: var(--charcoal);
+    padding: 80px 60px;
+  }
+
+  .video-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .video-wrap {
+    position: relative;
+    width: 100%;
+    background: #000;
+    border: 1px solid rgba(201,168,76,0.3);
+    box-shadow: 0 0 60px rgba(201,168,76,0.1);
+    overflow: hidden;
+    cursor: pointer;
+    display: block;
+    text-decoration: none;
+  }
+
+  .video-wrap img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    opacity: 0.85;
+    transition: opacity 0.3s;
+  }
+
+  .video-wrap:hover img { opacity: 1; }
+
+  .video-play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    background: rgba(201,168,76,0.92);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, background 0.2s;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+  }
+
+  .video-wrap:hover .video-play-btn {
+    transform: translate(-50%, -50%) scale(1.1);
+    background: var(--gold-light);
+  }
+
+  .video-play-btn svg { margin-left: 5px; }
+
+  .video-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.85));
+    padding: 40px 24px 20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.9);
+  }
+
+  .video-label span {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .video-caption {
+    margin-top: 16px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 1px;
+    font-style: italic;
+  }
+
+  /* ARTICLE SECTION */
+  .article-section {
+    background: var(--deep);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .article-card {
+    background: var(--charcoal);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .article-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--gold), transparent);
+  }
+
+  .article-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--gold-light);
+    line-height: 1.1;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  .article-source {
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .article-body p {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.78);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .article-body p strong {
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+
+  .article-highlight {
+    background: rgba(201,168,76,0.08);
+    border-left: 3px solid var(--gold);
+    padding: 20px 24px;
+    margin: 28px 0;
+    font-size: 15px;
+    color: rgba(255,255,255,0.85);
+    font-style: italic;
+    line-height: 1.7;
+  }
+
+  /* DISCUSSION SECTION */
+  .discussion-section {
+    background: var(--black);
+  }
+
+  .discussion-intro {
+    font-size: 18px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.8;
+    margin-bottom: 60px;
+    max-width: 750px;
+  }
+
+  /* IP RIGHTS GRID */
+  .rights-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    margin-bottom: 80px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .rights-card {
+    background: var(--charcoal);
+    padding: 36px 32px;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .rights-card:hover {
+    background: var(--mid);
+  }
+
+  .rights-card.revealed {
+    background: rgba(201,168,76,0.06);
+  }
+
+  .rights-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: rgba(201,168,76,0.15);
+    line-height: 1;
+    position: absolute;
+    top: 20px;
+    right: 24px;
+  }
+
+  .rights-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--gold);
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+
+  .rights-card .holder {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 12px;
+  }
+
+  .rights-card .holder span {
+    color: var(--gold-light);
+  }
+
+  .rights-card .status-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+    margin-bottom: 16px;
+  }
+
+  .status-covered { background: rgba(76,175,125,0.2); color: #4CAF7D; }
+  .status-ambiguous { background: rgba(201,168,76,0.2); color: var(--gold); }
+  .status-waived { background: rgba(74,158,204,0.2); color: var(--accent-blue); }
+
+  .rights-card .reveal-text {
+    display: none;
+    font-size: 14px;
+    color: rgba(255,255,255,0.72);
+    line-height: 1.7;
+    margin-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 12px;
+  }
+
+  .rights-card.revealed .reveal-text {
+    display: block;
+  }
+
+  .rights-card .click-hint {
+    font-size: 11px;
+    color: rgba(201,168,76,0.5);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .rights-card.revealed .click-hint {
+    display: none;
+  }
+
+  /* QUIZ SECTION */
+  .quiz-section {
+    background: var(--charcoal);
+    padding: 80px 60px;
+  }
+
+  .quiz-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .quiz-progress {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 40px;
+  }
+
+  .quiz-dot {
+    width: 32px;
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    transition: background 0.4s;
+  }
+
+  .quiz-dot.active { background: var(--gold); }
+  .quiz-dot.done { background: rgba(201,168,76,0.4); }
+
+  .quiz-card {
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .quiz-card.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .q-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .q-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(26px, 4vw, 38px);
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 36px;
+    max-width: 800px;
+  }
+
+  .q-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .q-option {
+    background: var(--mid);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 20px 24px;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-align: left;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: rgba(255,255,255,0.75);
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .q-option:hover:not(:disabled) {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.05);
+    color: var(--white);
+  }
+
+  .q-option.correct {
+    background: rgba(76,175,125,0.12);
+    border-color: #4CAF7D;
+    color: var(--white);
+  }
+
+  .q-option.wrong {
+    background: rgba(224,85,85,0.12);
+    border-color: #E05555;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .opt-letter {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: var(--gold);
+    min-width: 20px;
+    opacity: 0.7;
+  }
+
+  .q-feedback {
+    display: none;
+    padding: 20px 28px;
+    margin-bottom: 24px;
+    font-size: 15px;
+    line-height: 1.7;
+    border-left: 3px solid;
+  }
+
+  .q-feedback.show { display: block; }
+  .q-feedback.correct-fb { border-color: #4CAF7D; background: rgba(76,175,125,0.08); color: rgba(255,255,255,0.85); }
+  .q-feedback.wrong-fb { border-color: #E05555; background: rgba(224,85,85,0.08); color: rgba(255,255,255,0.85); }
+
+  .q-next {
+    display: none;
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 3px;
+    padding: 14px 36px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background 0.2s;
+  }
+
+  .q-next:hover { background: var(--gold-light); }
+  .q-next.show { display: inline-block; }
+
+  /* SCORE CARD */
+  .score-card {
+    display: none;
+    text-align: center;
+    padding: 60px 40px;
+  }
+
+  .score-card.show { display: block; }
+
+  .score-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 120px;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .score-label {
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 40px;
+  }
+
+  .score-message {
+    font-size: 20px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.8);
+    max-width: 500px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+  }
+
+  .restart-btn {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 4px;
+    padding: 12px 32px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+
+  .restart-btn:hover {
+    background: var(--gold);
+    color: var(--black);
+  }
+
+  /* KEY CONCEPTS */
+  .concepts-section {
+    background: var(--deep);
+    padding: 80px 60px;
+  }
+
+  .concepts-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .concept-row {
+    display: flex;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    padding: 32px 0;
+    gap: 40px;
+    align-items: flex-start;
+    transition: padding 0.2s;
+  }
+
+  .concept-row:hover {
+    padding-left: 12px;
+  }
+
+  .concept-term {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: var(--gold);
+    letter-spacing: 1px;
+    min-width: 260px;
+  }
+
+  .concept-def {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.7;
+  }
+
+  .concept-def strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  /* FOOTER */
+  .case-footer {
+    background: var(--charcoal);
+    border-top: 1px solid rgba(201,168,76,0.2);
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+
+  .footer-brand span {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .footer-copy {
+    font-size: 11px;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 1px;
+    text-align: right;
+  }
+
+  /* Divider */
+  .gold-divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin-bottom: 32px;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .hero-content { padding: 40px 28px 60px; }
+    .section { padding: 60px 28px; }
+    .video-section, .quiz-section, .concepts-section, .article-section .section { padding: 60px 28px; }
+    .rights-grid { grid-template-columns: 1fr; }
+    .q-options { grid-template-columns: 1fr; }
+    .concept-row { flex-direction: column; gap: 10px; }
+    .concept-term { min-width: unset; }
+    .case-footer { flex-direction: column; gap: 20px; text-align: center; }
+    .hero-image-wrap { width: 100%; opacity: 0.25; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-image-wrap">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Justin_Bieber_in_2015.jpg/800px-Justin_Bieber_in_2015.jpg" 
+         alt="Justin Bieber"
+         onerror="this.src='https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800&q=80'; this.style.opacity='0.3'">
+  </div>
+  <div class="hero-content">
+    <div class="case-label">IP &amp; Licensing — Case Study 2026</div>
+    <h1>WHEN BIEBER<span>LOST HIS MUSIC</span></h1>
+    <p class="hero-sub">Intellectual Property · Catalogue Rights · Performance Licensing</p>
+    <p class="hero-desc">In April 2026, Justin Bieber played YouTube clips of his own songs at Coachella. The internet went viral with the wrong explanation. What actually happened reveals everything about how music IP works.</p>
+    <div class="author-tag">
+      <div class="author-dot"></div>
+      <p>Prof. Dr. Markus Rach</p>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <svg width="16" height="24" viewBox="0 0 16 24" fill="none"><rect x="6" y="2" width="4" height="8" rx="2" fill="rgba(201,168,76,0.6)"/><rect x="1" y="1" width="14" height="22" rx="7" stroke="rgba(201,168,76,0.4)" stroke-width="1.5"/></svg>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="video-section">
+  <div class="video-inner">
+    <div class="section-label">Watch First</div>
+    <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(32px,4vw,52px);color:var(--white);margin-bottom:28px;letter-spacing:1px;">THE PERFORMANCE THAT BROKE THE INTERNET</h2>
+    <a class="video-wrap" href="https://www.youtube.com/watch?v=0Fr_zw9in2M" target="_blank" rel="noopener">
+      <img 
+        src="https://img.youtube.com/vi/0Fr_zw9in2M/maxresdefault.jpg"
+        alt="Justin Bieber Coachella 2026 Full Performance"
+        onerror="this.src='https://img.youtube.com/vi/0Fr_zw9in2M/hqdefault.jpg'"
+      >
+      <div class="video-play-btn">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="var(--black)"><polygon points="5,3 19,12 5,21"/></svg>
+      </div>
+      <div class="video-label">
+        <span>Watch on YouTube</span>
+        Justin Bieber — Coachella 2026 Full Performance (Weekend 2 · 4K)
+      </div>
+    </a>
+    <p class="video-caption">Click to watch on YouTube. Note the moments where Bieber plays his early YouTube hits from a laptop instead of performing them live — the spark for the viral IP debate.</p>
+  </div>
+</section>
+
+<!-- ARTICLE -->
+<section class="article-section">
+  <div class="section">
+    <div class="section-label">The Viral Story</div>
+    <h2>WHAT THE INTERNET SAID</h2>
+    <div class="article-card">
+      <div class="article-headline">Fact File: Justin Bieber's Coachella Performance Not Limited by Catalogue Sale</div>
+      <div class="article-source">The Canadian Press · April 14, 2026</div>
+      <div class="article-body">
+        <p>Justin Bieber's stripped-back performance at the Coachella music festival saw the Canadian star focus on his recent albums, while he gave a nod to past hits by singing along to short clips on YouTube.</p>
+
+        <div class="article-highlight">
+          "Bieber must ask his ex-label for license to perform his old songs. By playing them off YouTube and not 'performing' the songs, he finds a loop hole so none of the money goes to them." — Viral X post, 1M+ views
+        </div>
+
+        <p>Social media exploded with the claim that Bieber had found a creative workaround — that by playing his own songs <em>from YouTube</em> rather than performing them, he was avoiding restrictions placed on him after selling his catalogue to <strong>Hipgnosis (now Recognition Music Group)</strong> in 2023 for an estimated <strong>US$200 million</strong>.</p>
+
+        <p>The deal transferred Bieber's publishing copyrights, songwriter's ownership, master recordings, and rights to his entire catalogue through 2021 — including global hits like "Baby" and "Sorry."</p>
+
+        <p>But <strong>Canadian entertainment lawyers said otherwise</strong>. Music and entertainment lawyer Mark Quail called the claims "fiction," explaining that Coachella would have secured a standard <strong>public performance licence</strong> from a performing rights organization — either ASCAP or BMI in the US — ensuring Bieber could perform his old material freely.</p>
+
+        <p>A second lawyer, Paul Sanderson, confirmed that the publishing interests sold to Hipgnosis would have been assigned to a performance rights organization. "Then he or any other artist has the right to perform them in public, regardless of the duration of the songs," he noted.</p>
+
+        <p>Both viral posts on X now carry community notes indicating they are missing context. The YouTube singalong, lawyers say, was an <strong>artistic choice</strong> — not a legal workaround.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     TRICK QUESTION — gate before Module 1
+════════════════════════════════════════════════════════ -->
+<section id="trickSection" class="trick-section">
+  <div class="trick-inner">
+    <div class="section-label">Before We Begin</div>
+    <h2 class="trick-heading">YOUR INITIAL VERDICT</h2>
+    <p class="trick-intro">You've just read the viral story. One million people agreed with it. Before we go any further — <strong>what do you think?</strong></p>
+
+    <div class="viral-quote-box">
+      <div class="vq-icon">"</div>
+      <p class="vq-text">Bieber sold his catalogue, so he can't perform his old songs normally. By playing them off YouTube he found a loophole — none of the money goes to the rights holder that way.</p>
+      <div class="vq-source">Viral X post · 1,000,000+ views · April 2026</div>
+    </div>
+
+    <p class="trick-ask">Do you agree with this claim?</p>
+
+    <div class="trick-options">
+      <button class="trick-btn" id="trickYes" onclick="trickAnswer(true)">
+        <span class="trick-icon">👍</span>
+        <span class="trick-label">YES — sounds right to me</span>
+        <span class="trick-sub">Selling the catalogue limits his performance rights</span>
+      </button>
+      <button class="trick-btn" id="trickNo" onclick="trickAnswer(false)">
+        <span class="trick-icon">👎</span>
+        <span class="trick-label">NO — something's off here</span>
+        <span class="trick-sub">The legal story is more complex than this</span>
+      </button>
+    </div>
+
+    <!-- Feedback for YES (wrong) -->
+    <div id="trickFeedbackYes" class="trick-feedback trick-feedback-wrong" style="display:none;">
+      <div class="tf-header">⚠ You're in good company — but you're wrong.</div>
+      <p>Over a million people agreed with this post. Entertainment journalists ran with it. TikToks with 4M+ plays repeated it. And it is <strong>legally incorrect</strong>.</p>
+      <p>Selling a music catalogue does <em>not</em> restrict an artist's right to perform those songs live. And the YouTube "loophole" is no loophole at all. The question is: <strong>why not?</strong> That's what this case is about.</p>
+      <p style="color:var(--gold-light);font-weight:600;">Keep going to find out exactly where the viral logic breaks down — and discover one genuinely grey area that even the lawyers missed.</p>
+      <button class="unlock-btn" onclick="unlockModule1()">Unlock Discussion Module 1 →</button>
+    </div>
+
+    <!-- Feedback for NO (right instinct) -->
+    <div id="trickFeedbackNo" class="trick-feedback trick-feedback-correct" style="display:none;">
+      <div class="tf-header">✓ Good instinct — but can you explain why?</div>
+      <p>You sensed something was off. You were right. The viral claim is legally incorrect — but the <em>reason</em> it's wrong is more nuanced than most people realise, and there is actually a genuine grey area buried in this case that even entertainment lawyers glossed over.</p>
+      <p style="color:var(--gold-light);font-weight:600;">Let's unpack the IP architecture layer by layer.</p>
+      <button class="unlock-btn" onclick="unlockModule1()">Unlock Discussion Module 1 →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     DISCUSSION MODULE 1 — sequential card reveals
+     (locked until trick question answered)
+════════════════════════════════════════════════════════ -->
+<section id="module1Section" class="discussion-section locked-section">
+  <div class="section">
+    <div class="lock-overlay" id="lock1">
+      <div class="lock-icon">🔒</div>
+      <p>Complete the opening question above to unlock this module.</p>
+    </div>
+
+    <div class="section-label">Discussion Module 1</div>
+    <h2>THE FOUR RIGHTS AT PLAY</h2>
+    <p class="discussion-intro">Music IP is not one right — it is a <strong>bundle</strong>. Each layer can be owned separately, sold separately, and licensed separately. Reveal them one at a time and consider what was actually at stake at Coachella.</p>
+
+    <div class="rights-grid" id="rightsGrid">
+
+      <!-- CARD 1 — always unlocked first within module -->
+      <div class="rights-card card-active" id="rcard0" onclick="revealCard(0)">
+        <div class="rights-num">01</div>
+        <h3>Publishing / Composition Copyright</h3>
+        <div class="holder">Held by: <span>Recognition Music Group</span></div>
+        <div class="status-tag status-covered">✓ Covered</div>
+        <p class="click-hint" id="rhint0">Click to reveal ↓</p>
+        <div class="reveal-text" id="rtext0">
+          This covers the underlying song — melody + lyrics. Bieber <strong>sold this</strong> to Hipgnosis/Recognition in 2023. However, Coachella obtained a <strong>blanket licence</strong> from ASCAP or BMI (performing rights organisations), meaning any song in the catalogue can be performed publicly at a licensed venue. Bieber needed no special permission from Recognition Music Group.
+          <div class="card-unlock-next" id="cunlock0">
+            <button class="card-next-btn" onclick="unlockCard(1)">Understood — reveal Right 02 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 2 — locked -->
+      <div class="rights-card card-locked" id="rcard1" onclick="revealCard(1)">
+        <div class="card-lock-badge" id="clbadge1">🔒 Unlock after Right 01</div>
+        <div class="rights-num">02</div>
+        <h3>Master Recording Copyright</h3>
+        <div class="holder">Held by: <span>Recognition Music Group</span></div>
+        <div class="status-tag status-ambiguous">? Ambiguous</div>
+        <p class="click-hint" id="rhint1">Click to reveal ↓</p>
+        <div class="reveal-text" id="rtext1">
+          This covers the specific <em>recorded version</em> of each song. When Bieber played a YouTube clip of "Baby" through the festival speakers, he was publicly broadcasting a master recording he no longer owns. This could technically require a separate <strong>master use licence</strong> — the one genuinely grey area that viral commentators missed entirely. In practice, rights holders rarely act against this, but it is legally distinct from the composition right.
+          <div class="card-unlock-next" id="cunlock1">
+            <button class="card-next-btn" onclick="unlockCard(2)">Understood — reveal Right 03 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 3 — locked -->
+      <div class="rights-card card-locked" id="rcard2" onclick="revealCard(2)">
+        <div class="card-lock-badge" id="clbadge2">🔒 Unlock after Right 02</div>
+        <div class="rights-num">03</div>
+        <h3>Live Performance Right</h3>
+        <div class="holder">Held by: <span>Justin Bieber</span></div>
+        <div class="status-tag status-covered">✓ Retained</div>
+        <p class="click-hint" id="rhint2">Click to reveal ↓</p>
+        <div class="reveal-text" id="rtext2">
+          Bieber retains full rights to his own <strong>live performances</strong>. Selling a catalogue transfers the IP in the recorded work — it does not prevent an artist from performing those songs on stage. The performing right is a separate layer, managed through PRO blanket licences. Every Coachella artist performs songs they don't own; that's the entire function of the ASCAP/BMI/SOCAN licensing system.
+          <div class="card-unlock-next" id="cunlock2">
+            <button class="card-next-btn" onclick="unlockCard(3)">Understood — reveal Right 04 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 4 — locked -->
+      <div class="rights-card card-locked" id="rcard3" onclick="revealCard(3)">
+        <div class="card-lock-badge" id="clbadge3">🔒 Unlock after Right 03</div>
+        <div class="rights-num">04</div>
+        <h3>Moral Rights</h3>
+        <div class="holder">Held by: <span>Bieber (likely waived)</span></div>
+        <div class="status-tag status-waived">~ Waived</div>
+        <p class="click-hint" id="rhint3">Click to reveal ↓</p>
+        <div class="reveal-text" id="rtext3">
+          Moral rights — the right of <em>integrity</em> (protecting a work from harmful modification) and <em>attribution</em> — are generally inalienable under Canadian and European law. They cannot be sold. However, they <strong>can be contractually waived</strong>, and virtually all music industry contracts include such waivers. In the US, moral rights barely exist in music law (only VARA protects fine art). So while Bieber theoretically retains moral rights in Canada, they offer little practical protection in a US performance context.
+          <div class="card-unlock-next" id="cunlock3">
+            <button class="card-next-btn" onclick="unlockModule2()">All four rights revealed — Unlock Discussion Module 2 →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Discussion prompt — shown after all 4 cards -->
+    <div id="discussionPrompt" style="display:none;background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.25);padding:36px 40px;margin-top:0;animation:fadeIn 0.6s ease;">
+      <div class="section-label" style="margin-bottom:12px;">Discussion Prompt</div>
+      <p style="font-size:17px;font-weight:300;color:rgba(255,255,255,0.82);line-height:1.8;margin-bottom:16px;">
+        The internet assumed that <strong style="color:var(--gold-light);">selling a catalogue = losing the right to perform.</strong> Where exactly does that assumption break down? Which IP bundle does it confuse, and why does the PRO licensing system exist to prevent precisely this problem?
+      </p>
+      <p style="font-size:14px;color:rgba(255,255,255,0.45);font-style:italic;">Consider also: who financially benefits each time Bieber performs one of his old songs live?</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     DISCUSSION MODULE 2 — QUIZ
+     (locked until all 4 cards revealed)
+════════════════════════════════════════════════════════ -->
+<section id="module2Section" class="quiz-section locked-section">
+  <div class="quiz-inner">
+    <div class="lock-overlay" id="lock2">
+      <div class="lock-icon">🔒</div>
+      <p>Reveal all four rights cards in Module 1 to unlock this quiz.</p>
+    </div>
+
+    <div class="section-label">Discussion Module 2</div>
+    <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(32px,4vw,52px);color:var(--white);margin-bottom:16px;letter-spacing:1px;">TEST YOUR UNDERSTANDING</h2>
+    <p style="font-size:16px;font-weight:300;color:rgba(255,255,255,0.55);margin-bottom:40px;">5 questions · Sequential · Based on the case</p>
+
+    <div class="quiz-progress" id="quizProgress">
+      <div class="quiz-dot active" id="dot0"></div>
+      <div class="quiz-dot" id="dot1"></div>
+      <div class="quiz-dot" id="dot2"></div>
+      <div class="quiz-dot" id="dot3"></div>
+      <div class="quiz-dot" id="dot4"></div>
+    </div>
+
+    <!-- Q1 -->
+    <div class="quiz-card active" id="q0">
+      <div class="q-num">Question 01 / 05</div>
+      <div class="q-text">What did Hipgnosis / Recognition Music Group actually purchase from Bieber in 2023?</div>
+      <div class="q-options">
+        <button class="q-option" onclick="answer(this, false, 0)"><span class="opt-letter">A</span>Only the master recordings of his studio albums</button>
+        <button class="q-option" onclick="answer(this, true, 0)"><span class="opt-letter">B</span>Publishing copyrights, master recordings, songwriter's share and catalogue rights through 2021</button>
+        <button class="q-option" onclick="answer(this, false, 0)"><span class="opt-letter">C</span>The right to use his name and likeness in marketing</button>
+        <button class="q-option" onclick="answer(this, false, 0)"><span class="opt-letter">D</span>His future recording output for a fixed royalty rate</button>
+      </div>
+      <div class="q-feedback" id="fb0"></div>
+      <button class="q-next" id="next0" onclick="nextQ(1)">Next Question →</button>
+    </div>
+
+    <!-- Q2 -->
+    <div class="quiz-card" id="q1">
+      <div class="q-num">Question 02 / 05</div>
+      <div class="q-text">What mechanism allows ANY artist to perform ANY song at a licensed venue, regardless of who owns the catalogue?</div>
+      <div class="q-options">
+        <button class="q-option" onclick="answer(this, false, 1)"><span class="opt-letter">A</span>A moral rights exemption for live performances</button>
+        <button class="q-option" onclick="answer(this, false, 1)"><span class="opt-letter">B</span>A direct negotiation between the artist and the catalogue owner</button>
+        <button class="q-option" onclick="answer(this, true, 1)"><span class="opt-letter">C</span>A blanket public performance licence obtained by the venue from a PRO such as ASCAP or BMI</button>
+        <button class="q-option" onclick="answer(this, false, 1)"><span class="opt-letter">D</span>A fair use exemption for non-commercial live events</button>
+      </div>
+      <div class="q-feedback" id="fb1"></div>
+      <button class="q-next" id="next1" onclick="nextQ(2)">Next Question →</button>
+    </div>
+
+    <!-- Q3 -->
+    <div class="quiz-card" id="q2">
+      <div class="q-num">Question 03 / 05</div>
+      <div class="q-text">Which IP right did the viral social media posts most fundamentally confuse?</div>
+      <div class="q-options">
+        <button class="q-option" onclick="answer(this, false, 2)"><span class="opt-letter">A</span>Trademark rights in Bieber's artist name</button>
+        <button class="q-option" onclick="answer(this, true, 2)"><span class="opt-letter">B</span>Ownership of the composition/master vs. the right to perform publicly</button>
+        <button class="q-option" onclick="answer(this, false, 2)"><span class="opt-letter">C</span>Neighbouring rights for session musicians</button>
+        <button class="q-option" onclick="answer(this, false, 2)"><span class="opt-letter">D</span>Synchronisation rights for video content</button>
+      </div>
+      <div class="q-feedback" id="fb2"></div>
+      <button class="q-next" id="next2" onclick="nextQ(3)">Next Question →</button>
+    </div>
+
+    <!-- Q4 -->
+    <div class="quiz-card" id="q3">
+      <div class="q-num">Question 04 / 05</div>
+      <div class="q-text">Playing a YouTube clip of "Baby" through festival speakers raises a separate IP question that most commentators missed. Which right is at issue?</div>
+      <div class="q-options">
+        <button class="q-option" onclick="answer(this, false, 3)"><span class="opt-letter">A</span>Moral rights — Bieber is distorting the integrity of his work</button>
+        <button class="q-option" onclick="answer(this, false, 3)"><span class="opt-letter">B</span>Trademark rights — the song title is a registered mark</button>
+        <button class="q-option" onclick="answer(this, true, 3)"><span class="opt-letter">C</span>Master recording copyright — the specific recorded version is publicly broadcast without a master use licence</button>
+        <button class="q-option" onclick="answer(this, false, 3)"><span class="opt-letter">D</span>Neighbouring rights held by the session musicians on the recording</button>
+      </div>
+      <div class="q-feedback" id="fb3"></div>
+      <button class="q-next" id="next3" onclick="nextQ(4)">Next Question →</button>
+    </div>
+
+    <!-- Q5 -->
+    <div class="quiz-card" id="q4">
+      <div class="q-num">Question 05 / 05</div>
+      <div class="q-text">Under Canadian law, can an artist's moral rights be transferred when they sell their music catalogue?</div>
+      <div class="q-options">
+        <button class="q-option" onclick="answer(this, false, 4)"><span class="opt-letter">A</span>Yes — moral rights transfer automatically with the economic rights package</button>
+        <button class="q-option" onclick="answer(this, false, 4)"><span class="opt-letter">B</span>Yes — but only if the contract explicitly includes them</button>
+        <button class="q-option" onclick="answer(this, true, 4)"><span class="opt-letter">C</span>No — moral rights are inalienable, but they can be waived by contract</button>
+        <button class="q-option" onclick="answer(this, false, 4)"><span class="opt-letter">D</span>No — and they cannot be waived under any circumstances</button>
+      </div>
+      <div class="q-feedback" id="fb4"></div>
+      <button class="q-next" id="next4" onclick="showScore()">See My Score →</button>
+    </div>
+
+    <!-- SCORE CARD -->
+    <div class="score-card" id="scoreCard">
+      <div class="score-big" id="scoreNum">0/5</div>
+      <div class="score-label">Correct Answers</div>
+      <div class="score-message" id="scoreMsg"></div>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <button class="restart-btn" onclick="restartQuiz()">Retake Quiz</button>
+        <button class="unlock-btn" id="conceptsUnlockBtn" onclick="unlockConcepts()" style="display:none;">Unlock Key Concepts →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     KEY CONCEPTS — locked until quiz completed
+════════════════════════════════════════════════════════ -->
+<section id="conceptsSection" class="concepts-section locked-section">
+  <div class="concepts-inner">
+    <div class="lock-overlay" id="lock3">
+      <div class="lock-icon">🔒</div>
+      <p>Complete the quiz in Module 2 to unlock the key concepts.</p>
+    </div>
+
+    <div class="section-label">Reference</div>
+    <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(32px,4vw,52px);color:var(--white);margin-bottom:12px;letter-spacing:1px;">KEY CONCEPTS FROM THIS CASE</h2>
+    <div class="gold-divider"></div>
+
+    <div class="concept-row">
+      <div class="concept-term">IP Assignment</div>
+      <div class="concept-def">A <strong>permanent, full transfer</strong> of IP ownership from one party to another — unlike a licence, which is temporary or conditional. Bieber's catalogue sale was an assignment: he transferred all rights outright for a lump sum. He retains no ownership stake.</div>
+    </div>
+    <div class="concept-row">
+      <div class="concept-term">Unbundling of Rights</div>
+      <div class="concept-def">Music IP is not a single right — it is a <strong>bundle of distinct rights</strong> (composition, master recording, performance, synchronisation, neighbouring rights) that can be split, licensed separately, and owned by different parties simultaneously. This is why "selling your catalogue" doesn't mean you can never perform those songs again.</div>
+    </div>
+    <div class="concept-row">
+      <div class="concept-term">Performing Rights Organisations (PROs)</div>
+      <div class="concept-def">Bodies like <strong>ASCAP, BMI (US)</strong> and <strong>SOCAN (Canada)</strong> issue blanket licences to venues and festivals, collecting fees that are distributed to rights holders. This system removes the need for individual negotiation every time a song is performed publicly — and it ensures that even when an artist sells their catalogue, someone always gets paid when the song is played.</div>
+    </div>
+    <div class="concept-row">
+      <div class="concept-term">Master Recording vs. Composition</div>
+      <div class="concept-def">Two separate copyrights exist in every recorded song. The <strong>composition</strong> (melody + lyrics) is owned by the publisher/songwriter. The <strong>master recording</strong> (the specific recorded performance) is owned by the record label or, increasingly, by catalogue investment firms. Playing a master recording in public requires separate clearance from the composition licence.</div>
+    </div>
+    <div class="concept-row">
+      <div class="concept-term">Moral Rights</div>
+      <div class="concept-def">Rights protecting the <strong>personal connection</strong> between an author and their work — including integrity (preventing distortion) and attribution. In Canada and most EU jurisdictions, these are inalienable (cannot be sold) but can be <strong>contractually waived</strong>. In US music law, they are largely absent. Industry standard: moral rights waivers are included in virtually all music publishing deals.</div>
+    </div>
+    <div class="concept-row">
+      <div class="concept-term">Catalogue as a Financial Asset</div>
+      <div class="concept-def">Hipgnosis and similar firms (Shamrock, Primary Wave, UMPG) treat music catalogues as <strong>investment vehicles</strong> — buying future royalty streams at a multiple of annual earnings. A US$200M deal for Bieber's catalogue represents an estimated 20–25x multiple of annual royalty income. The buyer profits if streams, sync deals, and live performances generate royalties above the implied yield.</div>
+    </div>
+
+    <!-- AHA FINALE unlock button -->
+    <div style="text-align:center;margin-top:60px;">
+      <button class="unlock-btn" style="font-size:15px;padding:16px 44px;" onclick="unlockAha()">Reveal the Final AHA Moment →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     AHA FINALE — the twist they didn't see coming
+════════════════════════════════════════════════════════ -->
+<section id="ahaSection" class="aha-section locked-section">
+  <div class="lock-overlay" id="lock4">
+    <div class="lock-icon">🔒</div>
+    <p>Complete all modules above to reveal the final insight.</p>
+  </div>
+  <div class="aha-inner">
+    <div class="aha-flash" id="ahaFlash"></div>
+
+    <div class="section-label" style="text-align:center;">The Twist</div>
+    <div class="aha-headline">EVERYONE WAS WRONG.<br><span>INCLUDING THE LAWYERS.</span></div>
+
+    <div class="aha-body">
+      <p class="aha-lead">The internet said Bieber was exploiting a loophole. The lawyers said there was no loophole. <strong>Both missed the real story.</strong></p>
+
+      <div class="aha-grid">
+        <div class="aha-card aha-wrong">
+          <div class="aha-card-label wrong-label">❌ What the Internet Claimed</div>
+          <p>Bieber can't perform his old songs because he sold his catalogue. The YouTube trick was his only way around the restriction.</p>
+          <div class="aha-verdict">Wrong. PRO blanket licences mean any artist can perform any catalogued song at a licensed venue. No loophole needed.</div>
+        </div>
+        <div class="aha-card aha-partial">
+          <div class="aha-card-label partial-label">⚠ What the Lawyers Said</div>
+          <p>The YouTube singalong was just an artistic choice. No IP restrictions apply. The case is simple and the viral posts are fiction.</p>
+          <div class="aha-verdict">Partially right — but they stopped too soon. They cleared the composition right. They didn't address the master recording right.</div>
+        </div>
+      </div>
+
+      <div class="aha-reveal-box">
+        <div class="aha-reveal-label">💡 What IP Law Actually Shows</div>
+        <p>When Bieber played a specific YouTube clip of "Baby" through Coachella's festival speakers, he was <strong>publicly broadcasting a master recording he no longer owns</strong>. The PRO blanket licence covers the composition — the underlying song. It does <em>not</em> automatically cover the public broadcast of the master recording.</p>
+        <p>That is a <strong>separate copyright</strong>, owned by Recognition Music Group. Broadcasting it publicly at a major paid festival could technically require a <strong>master use or neighbouring rights licence</strong>. The lawyers who called the claims "fiction" answered the wrong question — they addressed whether Bieber could <em>sing</em> the songs (yes), not whether he could <em>broadcast the original recordings</em> (legally ambiguous).</p>
+        <p>In practice? Recognition Music Group has every financial incentive to stay quiet — the performance generates royalties from the composition licence anyway. But the IP grey area is real.</p>
+      </div>
+
+      <div class="aha-takeaway">
+        <div class="aha-takeaway-num">The real lesson</div>
+        <p class="aha-takeaway-text">IP rights are <strong>not monolithic</strong>. "Selling your music" is not one transaction — it is a layered unbundling of composition, master, performance, sync, neighbouring, and moral rights. Each layer can be owned by a different party, licensed independently, and enforced separately. The viral narrative collapsed all these layers into one. The lawyers only corrected one of them. A proper IP analysis requires examining <em>every</em> layer.</p>
+        <p class="aha-takeaway-text">This is what makes IP law genuinely hard — and genuinely interesting. A 60-second YouTube clip played at a festival implicates at least four distinct copyright regimes simultaneously. Most people — including most media commentators — cannot see that. Now you can.</p>
+      </div>
+
+      <div class="aha-final-q">
+        <div class="section-label" style="margin-bottom:12px;">Final Discussion Question</div>
+        <p>Recognition Music Group paid US$200M for Bieber's catalogue. Every time Bieber performs those songs live, they collect composition royalties via ASCAP/BMI. Every time those songs are streamed, they collect mechanical and master royalties. Now consider: <strong>is playing YouTube clips on stage actually in Recognition Music Group's interest — or against it?</strong> And does that change how you view the legal grey area?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="case-footer">
+  <div class="footer-brand">
+    Prof. Dr. Markus Rach
+    <span>IP &amp; Licensing · Case Study 2026</span>
+  </div>
+  <div class="footer-copy">
+    For educational use only.<br>
+    All media rights belong to respective owners.
+  </div>
+</footer>
+
+<style>
+/* ── TRICK SECTION ─────────────────────────────── */
+.trick-section {
+  background: var(--deep);
+  border-top: 1px solid rgba(201,168,76,0.15);
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+  padding: 80px 60px;
+}
+.trick-inner { max-width: 900px; margin: 0 auto; }
+.trick-heading {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(36px, 5vw, 60px);
+  color: var(--white);
+  letter-spacing: 1px;
+  margin-bottom: 28px;
+  line-height: 1;
+}
+.trick-intro {
+  font-size: 18px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.75;
+  margin-bottom: 40px;
+  max-width: 720px;
+}
+.viral-quote-box {
+  background: rgba(201,168,76,0.05);
+  border: 1px solid rgba(201,168,76,0.25);
+  border-left: 4px solid var(--gold);
+  padding: 36px 40px;
+  position: relative;
+  margin-bottom: 40px;
+}
+.vq-icon {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 80px;
+  color: rgba(201,168,76,0.2);
+  line-height: 0.6;
+  position: absolute;
+  top: 28px;
+  right: 32px;
+}
+.vq-text {
+  font-size: 19px;
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(255,255,255,0.9);
+  line-height: 1.75;
+  margin-bottom: 16px;
+  max-width: 700px;
+}
+.vq-source {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: rgba(201,168,76,0.6);
+  text-transform: uppercase;
+}
+.trick-ask {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+}
+.trick-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.trick-btn {
+  background: var(--charcoal);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 28px 28px;
+  cursor: pointer;
+  transition: all 0.25s;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.trick-btn:hover { border-color: var(--gold); background: rgba(201,168,76,0.06); }
+.trick-icon { font-size: 28px; }
+.trick-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  color: var(--white);
+  letter-spacing: 1px;
+}
+.trick-sub { font-size: 13px; color: rgba(255,255,255,0.45); font-weight: 300; }
+.trick-feedback {
+  padding: 32px 36px;
+  margin-top: 8px;
+  border-left: 4px solid;
+  animation: fadeIn 0.5s ease;
+}
+.trick-feedback p { font-size: 16px; font-weight: 300; color: rgba(255,255,255,0.82); line-height: 1.75; margin-bottom: 14px; }
+.trick-feedback-wrong { border-color: #E05555; background: rgba(224,85,85,0.06); }
+.trick-feedback-correct { border-color: #4CAF7D; background: rgba(76,175,125,0.06); }
+.tf-header { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 1px; margin-bottom: 16px; }
+.trick-feedback-wrong .tf-header { color: #E05555; }
+.trick-feedback-correct .tf-header { color: #4CAF7D; }
+
+/* ── LOCK / GATE SYSTEM ────────────────────────── */
+.locked-section { position: relative; }
+.lock-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10,10,10,0.88);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  gap: 16px;
+  backdrop-filter: blur(3px);
+  transition: opacity 0.5s;
+}
+.lock-overlay.hidden { opacity: 0; pointer-events: none; }
+.lock-icon { font-size: 48px; }
+.lock-overlay p {
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  text-align: center;
+  max-width: 300px;
+}
+
+/* ── CARD LOCKING ──────────────────────────────── */
+.card-locked { opacity: 0.4; cursor: not-allowed !important; }
+.card-locked:hover { background: var(--charcoal) !important; }
+.card-active { cursor: pointer; }
+.card-lock-badge {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  background: rgba(255,255,255,0.05);
+  padding: 4px 10px;
+  border-radius: 2px;
+  margin-bottom: 10px;
+}
+.card-unlock-next { margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(201,168,76,0.2); }
+.card-next-btn {
+  background: var(--gold);
+  color: var(--black);
+  border: none;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px;
+  letter-spacing: 3px;
+  padding: 12px 28px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: background 0.2s;
+}
+.card-next-btn:hover { background: var(--gold-light); }
+
+/* ── UNLOCK BUTTON ─────────────────────────────── */
+.unlock-btn {
+  display: inline-block;
+  margin-top: 24px;
+  background: var(--gold);
+  color: var(--black);
+  border: none;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px;
+  letter-spacing: 3px;
+  padding: 14px 36px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: background 0.2s;
+}
+.unlock-btn:hover { background: var(--gold-light); }
+
+/* ── AHA SECTION ───────────────────────────────── */
+.aha-section {
+  background: var(--black);
+  padding: 0;
+  min-height: 200px;
+  overflow: hidden;
+}
+.aha-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 100px 60px;
+  position: relative;
+}
+.aha-flash {
+  position: fixed;
+  inset: 0;
+  background: var(--gold);
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+.aha-headline {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(52px, 8vw, 100px);
+  line-height: 0.92;
+  color: var(--white);
+  letter-spacing: 1px;
+  margin-bottom: 48px;
+  text-align: center;
+}
+.aha-headline span { color: var(--gold); display: block; }
+.aha-lead {
+  font-size: 20px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.85);
+  text-align: center;
+  line-height: 1.8;
+  margin-bottom: 56px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.aha-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.15);
+  margin-bottom: 48px;
+}
+.aha-card {
+  padding: 36px;
+  background: var(--charcoal);
+}
+.aha-card p {
+  font-size: 15px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+.aha-card-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+.wrong-label { color: #E05555; }
+.partial-label { color: var(--gold); }
+.aha-verdict {
+  font-size: 13px;
+  font-style: italic;
+  color: rgba(255,255,255,0.5);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 12px;
+  line-height: 1.6;
+}
+.aha-reveal-box {
+  background: rgba(201,168,76,0.07);
+  border: 1px solid rgba(201,168,76,0.3);
+  border-left: 5px solid var(--gold);
+  padding: 44px 48px;
+  margin-bottom: 48px;
+}
+.aha-reveal-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  color: var(--gold-light);
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+.aha-reveal-box p {
+  font-size: 16px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.8;
+  margin-bottom: 18px;
+}
+.aha-reveal-box p strong { color: var(--white); font-weight: 700; }
+.aha-reveal-box p em { color: var(--gold-light); font-style: italic; }
+.aha-takeaway {
+  background: var(--charcoal);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 44px 48px;
+  margin-bottom: 48px;
+}
+.aha-takeaway-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 13px;
+  letter-spacing: 5px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.aha-takeaway-text {
+  font-size: 17px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.85;
+  margin-bottom: 18px;
+}
+.aha-takeaway-text strong { color: var(--white); font-weight: 600; }
+.aha-final-q {
+  background: rgba(201,168,76,0.04);
+  border: 1px solid rgba(201,168,76,0.2);
+  padding: 36px 40px;
+}
+.aha-final-q p {
+  font-size: 17px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.82);
+  line-height: 1.8;
+}
+.aha-final-q p strong { color: var(--gold-light); font-weight: 600; }
+
+@media (max-width: 768px) {
+  .trick-section, .aha-inner { padding: 60px 28px; }
+  .trick-options { grid-template-columns: 1fr; }
+  .aha-grid { grid-template-columns: 1fr; }
+  .aha-reveal-box, .aha-takeaway, .aha-final-q { padding: 28px 24px; }
+}
+</style>
+
+<script>
+  // ── STATE ────────────────────────────────────────
+  let cardsRevealed = 0;        // how many rights cards fully revealed
+  const TOTAL_CARDS = 4;
+  let quizComplete = false;
+  let score = 0;
+  let answered = [];
+
+  // ── TRICK QUESTION ───────────────────────────────
+  function trickAnswer(agreed) {
+    document.getElementById('trickYes').disabled = true;
+    document.getElementById('trickNo').disabled = true;
+    document.getElementById('trickYes').style.opacity = agreed ? '1' : '0.35';
+    document.getElementById('trickNo').style.opacity = agreed ? '0.35' : '1';
+
+    if (agreed) {
+      document.getElementById('trickFeedbackYes').style.display = 'block';
+    } else {
+      document.getElementById('trickFeedbackNo').style.display = 'block';
+    }
+  }
+
+  function unlockModule1() {
+    const sec = document.getElementById('module1Section');
+    const overlay = document.getElementById('lock1');
+    overlay.classList.add('hidden');
+    setTimeout(() => { overlay.style.display = 'none'; }, 500);
+    sec.classList.remove('locked-section');
+    setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+  }
+
+  // ── RIGHTS CARDS ─────────────────────────────────
+  function revealCard(idx) {
+    const card = document.getElementById('rcard' + idx);
+    if (card.classList.contains('card-locked')) return;
+    if (card.classList.contains('revealed')) return;
+
+    card.classList.add('revealed');
+    document.getElementById('rhint' + idx).style.display = 'none';
+    document.getElementById('rtext' + idx).style.display = 'block';
+  }
+
+  function unlockCard(idx) {
+    cardsRevealed = idx;
+    const card = document.getElementById('rcard' + idx);
+    const badge = document.getElementById('clbadge' + idx);
+    card.classList.remove('card-locked');
+    card.classList.add('card-active');
+    if (badge) badge.style.display = 'none';
+
+    // scroll to the newly unlocked card
+    setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
+  }
+
+  function unlockModule2() {
+    // show the discussion prompt first
+    document.getElementById('discussionPrompt').style.display = 'block';
+    cardsRevealed = TOTAL_CARDS;
+
+    const sec = document.getElementById('module2Section');
+    const overlay = document.getElementById('lock2');
+    overlay.classList.add('hidden');
+    setTimeout(() => { overlay.style.display = 'none'; }, 500);
+    sec.classList.remove('locked-section');
+    setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 200);
+  }
+
+  // ── QUIZ ─────────────────────────────────────────
+  const feedbacks = [
+    {
+      correct: "Correct. The deal was extraordinarily broad — publishing copyrights, master recordings, and the songwriter's share were all transferred. This is a full IP assignment, not a licence. Bieber received a lump sum and gave up all future royalty income from those works.",
+      wrong: "Not quite. The deal was far broader than just masters. Hipgnosis acquired publishing copyrights, songwriter's ownership, master recordings, and the full catalogue through 2021 — everything except Bieber's right to perform the songs live."
+    },
+    {
+      correct: "Correct. PROs like ASCAP and BMI issue blanket licences to venues, which cover any song in their catalogue. Coachella holds such a licence — meaning Bieber can perform any of his old songs freely, and the royalties flow back to Recognition Music Group as the new rights holder.",
+      wrong: "Not quite. The key mechanism is the PRO blanket licence system. Venues like Coachella pay annual licence fees to ASCAP/BMI, which cover the public performance of any song in the PRO's repertoire. No direct negotiation between artist and rights holder is required."
+    },
+    {
+      correct: "Correct. The posts conflated owning the copyright (composition + master) with having the right to perform publicly. These are separate IP layers. Selling a catalogue removes ownership but does NOT remove the right to perform live — that right flows from the PRO system.",
+      wrong: "Not this one. The core confusion was between copyright ownership (composition/master) and the public performance right. Millions of people assumed that selling a catalogue meant losing the right to perform the songs, which misunderstands how PRO blanket licensing works."
+    },
+    {
+      correct: "Correct — and this is the one that most lawyers and commentators missed. The PRO blanket licence covers the composition. But broadcasting a specific master recording through festival speakers is a separate act. The master is owned by Recognition Music Group, and broadcasting it publicly may require a master use licence distinct from the performance licence.",
+      wrong: "Think more carefully. When Bieber plays a specific YouTube clip through festival speakers, the question is whether the master recording right — as distinct from the composition right — is properly licensed for public broadcast. That's the genuinely grey area here."
+    },
+    {
+      correct: "Correct. Under Canadian copyright law, moral rights are personal to the author and cannot be assigned. However, they CAN be waived by contract — and music industry practice is to include such waivers as standard. In the US, VARA doesn't protect music at all, so moral rights are irrelevant to live performance.",
+      wrong: "The distinction is: moral rights are inalienable (cannot be transferred as part of a sale) but they CAN be waived. Most industry contracts include a standard moral rights waiver. 'Cannot be waived under any circumstances' describes the French tradition — not Canadian or US law."
+    }
+  ];
+
+  function answer(btn, isCorrect, qIndex) {
+    if (answered[qIndex]) return;
+    answered[qIndex] = true;
+    const options = btn.closest('.q-options').querySelectorAll('.q-option');
+    options.forEach(o => o.disabled = true);
+    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+    if (!isCorrect) {
+      options.forEach(o => { if (o.getAttribute('onclick').includes('true')) o.classList.add('correct'); });
+    }
+    if (isCorrect) score++;
+    const fb = document.getElementById('fb' + qIndex);
+    fb.textContent = feedbacks[qIndex][isCorrect ? 'correct' : 'wrong'];
+    fb.className = 'q-feedback show ' + (isCorrect ? 'correct-fb' : 'wrong-fb');
+    document.getElementById('next' + qIndex).classList.add('show');
+    document.getElementById('dot' + qIndex).classList.add('done');
+  }
+
+  function nextQ(n) {
+    document.getElementById('q' + (n-1)).classList.remove('active');
+    document.getElementById('q' + n).classList.add('active');
+    if (n < 5) document.getElementById('dot' + n).classList.add('active');
+  }
+
+  function showScore() {
+    document.getElementById('q4').classList.remove('active');
+    const card = document.getElementById('scoreCard');
+    card.classList.add('show');
+    document.getElementById('scoreNum').textContent = score + '/5';
+    let msg = '';
+    if (score === 5) msg = "Outstanding. You understand the full IP architecture — assignment, unbundling, PRO licensing, master rights, and moral rights. This case is yours to teach.";
+    else if (score >= 3) msg = "Good grasp of the fundamentals. Review the master recording / composition distinction and the moral rights waiver question — the areas most students find surprising.";
+    else msg = "The IP rights architecture in music is genuinely complex. Revisit the rights cards above, then retake the quiz. The key insight: copyright ownership and performance rights are entirely separate layers.";
+    document.getElementById('scoreMsg').textContent = msg;
+    quizComplete = true;
+    document.getElementById('conceptsUnlockBtn').style.display = 'inline-block';
+  }
+
+  function restartQuiz() {
+    score = 0; answered = [];
+    document.getElementById('scoreCard').classList.remove('show');
+    for (let i = 0; i < 5; i++) {
+      const qEl = document.getElementById('q' + i);
+      qEl.classList.remove('active');
+      qEl.querySelectorAll('.q-option').forEach(o => { o.disabled = false; o.classList.remove('correct', 'wrong'); });
+      document.getElementById('fb' + i).className = 'q-feedback';
+      document.getElementById('fb' + i).textContent = '';
+      document.getElementById('next' + i).classList.remove('show');
+      document.getElementById('dot' + i).className = 'quiz-dot';
+    }
+    document.getElementById('q0').classList.add('active');
+    document.getElementById('dot0').classList.add('active');
+  }
+
+  // ── CONCEPTS UNLOCK ──────────────────────────────
+  function unlockConcepts() {
+    const sec = document.getElementById('conceptsSection');
+    const overlay = document.getElementById('lock3');
+    overlay.classList.add('hidden');
+    setTimeout(() => { overlay.style.display = 'none'; }, 500);
+    sec.classList.remove('locked-section');
+    setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 200);
+  }
+
+  // ── AHA UNLOCK ───────────────────────────────────
+  function unlockAha() {
+    const sec = document.getElementById('ahaSection');
+    const overlay = document.getElementById('lock4');
+    overlay.classList.add('hidden');
+    setTimeout(() => { overlay.style.display = 'none'; }, 500);
+    sec.classList.remove('locked-section');
+
+    // dramatic gold flash
+    const flash = document.getElementById('ahaFlash');
+    flash.style.opacity = '1';
+    setTimeout(() => { flash.style.opacity = '0'; }, 180);
+    setTimeout(() => { flash.style.opacity = '0.6'; }, 300);
+    setTimeout(() => { flash.style.opacity = '0'; }, 500);
+
+    setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 300);
+  }
+</script>
+</body>
+</html>
